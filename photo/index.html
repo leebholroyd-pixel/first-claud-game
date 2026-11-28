@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lee Holroyd, photo</title>
+<style>
+  :root { --navy:#0b1f3a; --teal:#0f7c86; --cyan:#22c3e6; --ink:#e9f3f7; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: var(--navy); color: var(--ink); display:flex; flex-direction:column; align-items:center; padding:24px 16px; gap:18px; }
+  h1 { margin:0; font-size: clamp(1.4rem, 4vw, 2.2rem); letter-spacing:.02em; }
+  h1 span { color: var(--cyan); }
+  .stage { width:min(92vw, 520px); aspect-ratio: 3 / 4; border-radius:18px; overflow:hidden;
+           box-shadow: 0 12px 40px rgba(0,0,0,.45); transition: background .3s; position:relative; }
+  .stage.checker { background-color:#fff;
+    background-image: linear-gradient(45deg,#ddd 25%,transparent 25%),linear-gradient(-45deg,#ddd 25%,transparent 25%),
+                      linear-gradient(45deg,transparent 75%,#ddd 75%),linear-gradient(-45deg,transparent 75%,#ddd 75%);
+    background-size:24px 24px; background-position:0 0,0 12px,12px -12px,-12px 0; }
+  .stage img { width:100%; height:100%; object-fit:contain; object-position:bottom; display:block; }
+  .swatches { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .swatches button { width:40px; height:40px; border-radius:50%; border:3px solid transparent; cursor:pointer; }
+  .swatches button.on { border-color: var(--cyan); }
+  label.pick { display:flex; align-items:center; gap:8px; font-size:.9rem; }
+  .actions { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+  .btn { background: var(--teal); color:#fff; border:0; padding:12px 20px; border-radius:10px; font-weight:600; cursor:pointer; font-size:1rem; text-decoration:none; }
+  .btn.alt { background: transparent; border:2px solid var(--cyan); color: var(--cyan); }
+</style>
+</head>
+<body>
+  <h1>Lee <span>Holroyd</span></h1>
+  <div class="stage checker" id="stage"><img id="photo" src="lee-no-bg.png" alt="Lee Holroyd, background removed"></div>
+  <div class="swatches" id="sw"></div>
+  <label class="pick">Custom colour <input type="color" id="custom" value="#22c3e6"></label>
+  <div class="actions">
+    <a class="btn" href="lee-no-bg.png" download="lee-no-bg.png">Download transparent PNG</a>
+    <button class="btn alt" id="dl">Download with background</button>
+  </div>
+<script>
+  const stage = document.getElementById('stage');
+  const sw = document.getElementById('sw');
+  let current = null;
+  const colours = [null, '#0b1f3a', '#0f7c86', '#22c3e6', '#ffffff', '#1a1a1a', 'linear-gradient(135deg,#0b1f3a,#0f7c86 60%,#22c3e6)'];
+  colours.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.title = c ? c : 'Transparent';
+    if (c) b.style.background = c; else b.className = '';
+    if (!c) { b.style.background = 'repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0/12px 12px'; }
+    b.onclick = () => set(c, b);
+    sw.appendChild(b);
+    if (i === 0) b.classList.add('on');
+  });
+  function set(c, btn) {
+    current = c;
+    [...sw.children].forEach(x => x.classList.remove('on'));
+    if (btn) btn.classList.add('on');
+    if (c) { stage.classList.remove('checker'); stage.style.background = c; }
+    else { stage.classList.add('checker'); stage.style.background = ''; }
+  }
+  document.getElementById('custom').oninput = e => set(e.target.value, null);
+  document.getElementById('dl').onclick = () => {
+    const img = document.getElementById('photo');
+    const cv = document.createElement('canvas');
+    cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+    const ctx = cv.getContext('2d');
+    if (current && current.startsWith('linear')) {
+      const g = ctx.createLinearGradient(0, 0, cv.width, cv.height);
+      g.addColorStop(0, '#0b1f3a'); g.addColorStop(.6, '#0f7c86'); g.addColorStop(1, '#22c3e6');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, cv.width, cv.height);
+    } else if (current) { ctx.fillStyle = current; ctx.fillRect(0, 0, cv.width, cv.height); }
+    ctx.drawImage(img, 0, 0);
+    const a = document.createElement('a');
+    a.href = cv.toDataURL('image/png'); a.download = 'lee-photo.png'; a.click();
+  };
+</script>
+</body>
+</html>
