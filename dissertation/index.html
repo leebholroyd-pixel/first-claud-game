@@ -104,7 +104,11 @@ ol.heads li.sub2{margin-left:44px;font-weight:500;background:#fff;border:1px das
 .logos{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding:20px 0 30px;margin-top:10px}
 .logos img{height:44px;width:auto}
 @media(max-width:760px){.quick,.two,.pair,.pager{grid-template-columns:minmax(0,1fr)}.pager .nx{grid-column:1;text-align:left}.dates li{grid-template-columns:minmax(0,1fr);gap:2px}.toc a{grid-template-columns:2.8em minmax(0,1fr)}.toc .go{display:none}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.leaf{width:150px;opacity:.9}.top .text{max-width:100%}.top .wrap{padding-bottom:90px}.brand img{height:36px}}
+html.embedded,html.embedded body{background:#fff}
+html.embedded .logos{padding-bottom:4px;margin-bottom:0}
+html.embedded section,html.embedded .quick>a,html.embedded .pager a{box-shadow:0 0 0 1px var(--line)}
 </style>
+<script>if(window.self!==window.top)document.documentElement.classList.add("embedded")</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
