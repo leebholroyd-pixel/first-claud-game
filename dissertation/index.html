@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dissertation Guide 26/27, Blackpool School of Computing: what goes in each chapter, with examples, links and the house style template.">
+<title>Dissertation Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the Dissertation House Style 26/27 cover page, carried into a web handbook
+   IDEA: a guide that reads like the house style document, one page per chapter
+   PICTURE: white cover header with the School of Computing and B&FC Group logos, deep teal title and the leaf motif
+   COLOUR and TYPE: house style navy, deep teal, teal and cyan; Montserrat
+   LAYOUT: single 1000px column; contents list, then a page per chapter routed on the hash */
+:root{color-scheme:light;--navy:#003E66;--dteal:#004F5C;--teal:#56B29F;--cyan:#0091A8;--lteal:#99D0C5;--mint:#E4F2EE;--mint2:#F1F8F6;--ink:#1F2A33;--muted:#4F5D66;--line:#D5E2E5;--bg:#F4F7F8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:"Montserrat","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;overflow-x:clip}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid #000;outline-offset:2px;box-shadow:0 0 0 6px #ffdd00}
+.top{background:linear-gradient(135deg,#002B47,var(--navy) 55%,var(--dteal));position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--navy),var(--dteal) 35%,var(--teal) 70%,var(--cyan))}
+.top .wrap{position:relative;padding:20px 20px 30px;min-height:190px}
+.leaf{position:absolute;right:-10px;bottom:6px;width:200px;height:auto;pointer-events:none}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;padding-right:0}
+.brand img{height:46px;width:auto;filter:brightness(0) invert(1)}
+.kick{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--lteal);text-transform:uppercase}
+h1{font-size:clamp(1.8rem,4.8vw,2.7rem);margin:6px 0 0;line-height:1.12;color:#fff;font-weight:700;max-width:16em}
+.meta{color:var(--navy);font-weight:600;font-size:.95rem}
+.intro{color:var(--muted);max-width:56ch;margin:10px 0 0;font-size:.95rem}
+.top .text{max-width:calc(100% - 200px)}
+.crumb{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
+.crumb:hover{text-decoration:underline}
+main{padding:0 20px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 6px}
+.quick>a{display:block;text-decoration:none;background:#fff;border-radius:14px;padding:16px 18px;color:var(--ink);border-top:5px solid var(--teal);box-shadow:0 1px 2px rgba(0,30,50,.06),0 4px 14px rgba(0,30,50,.07)}
+.quick>:nth-child(2){border-top-color:var(--cyan)}.quick>:nth-child(3){border-top-color:var(--navy)}
+.quick b{display:block;color:var(--dteal);font-size:1.05rem}
+.quick span{font-size:.85rem;color:var(--muted)}
+section{background:#fff;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 1px 2px rgba(0,30,50,.06),0 4px 14px rgba(0,30,50,.07)}
+h2{color:var(--dteal);font-size:1.15rem;letter-spacing:.03em;text-transform:uppercase;margin:0 0 8px;display:flex;align-items:center;gap:10px;line-height:1.3}
+h2::before{content:"";width:6px;height:22px;background:var(--teal);border-radius:3px;flex:none}
+h3{color:var(--navy);font-size:1rem;margin:20px 0 6px}
+.lead{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+.brief p{margin:0 0 12px}.brief p:last-child{margin:0}
+.brief{font-size:1rem}
+.tg{background:var(--mint2);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:12px 16px;margin:10px 0;font-style:italic;color:var(--dteal);font-size:.95rem}
+.tg b{font-style:normal;display:block;color:var(--navy);margin-bottom:2px}
+ul.list{list-style:none;padding:0;margin:0}
+ul.list li{padding:12px 0;border-top:1px solid var(--line)}
+ul.list li:first-child{border-top:0}
+ul.list strong{display:block;color:var(--navy)}
+ul.list span{font-size:.93rem;color:var(--muted)}
+ul.plain{margin:4px 0 0;padding-left:20px}ul.plain li{margin:6px 0}
+ol.heads{margin:4px 0 0;padding:0;list-style:none}
+ol.heads li{padding:9px 12px;border-radius:8px;background:var(--mint2);margin:6px 0;font-weight:700;color:var(--dteal);font-size:.92rem;text-transform:uppercase;letter-spacing:.02em}
+ol.heads li.sub{margin-left:22px;font-weight:600;background:#fff;border:1px solid var(--line);text-transform:none;letter-spacing:0;color:var(--navy)}
+ol.heads li.sub2{margin-left:44px;font-weight:500;background:#fff;border:1px dashed var(--line);text-transform:none;letter-spacing:0;color:var(--navy)}
+.note{background:var(--mint);border-radius:12px;padding:14px 16px;color:var(--dteal);font-size:.95rem;margin-top:14px}
+.note b{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.ex{background:var(--mint2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:.95rem}
+.ex>b{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+.ex p{margin:0 0 8px}.ex p:last-child{margin:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair>div{background:#fff;border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
+.pair i{display:block;font-style:normal;font-weight:700;font-size:.85rem;margin-bottom:4px}
+.pair .weak i{color:#9A4B3C}.pair .strong i{color:var(--dteal)}
+.grade{display:grid;gap:10px}
+.grade div{border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
+.grade div:first-child{background:var(--mint);border-color:var(--lteal)}
+.grade b{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dteal);margin-bottom:2px}
+.lo{display:inline-block;font-size:.78rem;font-weight:700;background:var(--navy);color:#fff;border-radius:99px;padding:3px 10px;margin:0 6px 6px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:700 .85rem "Montserrat",sans-serif;background:var(--navy);color:#fff;border-radius:10px;padding:10px 14px;border:2px solid var(--navy);min-height:44px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn:hover{background:var(--dteal);border-color:var(--dteal);color:#fff}
+.sz{font-weight:600;font-size:.72rem;opacity:.8}
+.msg{font-size:.85rem;color:var(--dteal);font-weight:600;min-height:1.3em;margin-top:6px}
+.toc{list-style:none;padding:0;margin:6px 0 0}
+.toc li{border-top:1px solid var(--line)}.toc li:first-child{border-top:0}
+.toc li.grp{border-top:0;padding:16px 6px 4px;font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.toc li.grp:first-child{padding-top:0}
+.toc a{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 6px;text-decoration:none;color:var(--ink);border-radius:8px;min-height:44px}
+.toc a:hover{background:var(--mint2)}
+.toc .no{font-weight:800;color:var(--cyan)}
+.toc strong{display:block;color:var(--dteal);text-transform:uppercase;font-size:.95rem;letter-spacing:.02em}
+.toc small{display:block;color:var(--muted);font-size:.85rem}
+.toc .go{color:var(--cyan);font-weight:800;font-size:.85rem}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 16px}
+.facts div{background:var(--mint2);border-radius:12px;padding:12px 14px}
+.facts b{display:block;font-size:1.5rem;color:var(--dteal);line-height:1.2}
+.facts span{font-size:.82rem;color:var(--muted)}
+.dates{list-style:none;padding:0;margin:0}
+.dates li{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.dates li:first-child{border-top:0}
+.dates time{font-weight:800;color:var(--cyan);white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.two>div{background:var(--mint2);border-radius:12px;padding:14px 16px}
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.pager a{display:block;text-decoration:none;background:#fff;border-radius:14px;padding:14px 18px;color:var(--ink);box-shadow:0 1px 2px rgba(0,30,50,.06),0 4px 14px rgba(0,30,50,.07);min-height:44px}
+.pager a span{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
+.pager a b{color:var(--dteal)}
+.pager .nx{text-align:right;grid-column:2}
+.logos{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding:20px 0 30px;margin-top:10px}
+.logos img{height:44px;width:auto}
+@media(max-width:760px){.quick,.two,.pair,.pager{grid-template-columns:minmax(0,1fr)}.pager .nx{grid-column:1;text-align:left}.dates li{grid-template-columns:minmax(0,1fr);gap:2px}.toc a{grid-template-columns:2.8em minmax(0,1fr)}.toc .go{display:none}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.leaf{width:150px;opacity:.9}.top .text{max-width:100%}.top .wrap{padding-bottom:90px}.brand img{height:36px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="brand"><img src="assets/soc.png" alt="Blackpool School of Computing"><img src="assets/logo_bfc_group.png" alt="B&amp;FC Group"></div>
+ <div class="text" id="head"></div>
+ <img class="leaf" src="assets/leaf.png" alt="">
+</div></header>
+<main class="wrap" id="main"></main>
+<div class="wrap" style="padding:0 20px">
+ <div class="logos">
+  <img src="assets/logo_bfc_group.png" alt="B&amp;FC Group">
+  <img src="assets/logo_bfc_college.png" alt="Blackpool and The Fylde College">
+  <img src="assets/soc.png" alt="Blackpool School of Computing">
+  <img src="assets/logo_iot.png" alt="Lancashire and Cumbria Institute of Technology">
+ </div>
+</div>
+
+<script>
+{
+const G={
+2:["Identified a very well suited area of research and development and formulated a research proposal incorporating ethical principles excellently.","Identified a well suited area of research and development and formulated a research proposal incorporating ethical principles very well."],
+1:["Conducted well considered and perfectly appropriate secondary research, critically evaluating classic and contemporary literature and work of others which is excellently sequenced and synthesised.","Conducted well considered and appropriate secondary research, largely critically evaluating classic and contemporary literature and work of others which is well sequenced and synthesised."],
+3:["Excellently planned and carried out a programme of work with very little supervision producing an artefact supported by excellent, high quality analysis, design, and evidence of functionality and testing.","Effectively planned and carried out a programme of work with limited supervision producing an artefact supported by good analysis, design, and evidence of functionality and testing."],
+4:["Critically analysed and presented results and findings obtained by use of the implementation or product in an excellently sequenced and appropriate manner drawing relevant, effective conclusions.","Critically analysed and presented results and findings obtained by use of the implementation or product in a well sequenced and appropriate manner drawing mostly relevant, effective conclusions."],
+6:["Critically reflected upon the dissertation process, critically evaluating the achievements and outcomes, presenting effective, relevant recommendations for future work.","Critically reflected upon the dissertation process, largely critically evaluating the achievements and outcomes, presenting good, largely relevant recommendations for future work."],
+5:["Excellently communicate the nature, rationale and outcomes of the work at the end of year poster presentation event (through poster and discussion) with a focus on criticality.","Communicated well the nature, rationale and outcomes of the work at the end of year poster presentation event (through poster and discussion)."]};
+const LO={1:"Conduct secondary research, evaluating classic and contemporary literature and work of others",2:"Identify an area of research and development and formulate a research proposal incorporating ethical principles",3:"Plan and carry out a programme of work with limited supervision producing an implementation or product supported by appropriate analysis, design, evidence of functionality and testing",4:"Critically analyse and present results and findings obtained by use of the implementation or product",5:"Communicate the nature, rationale and outcomes of the work to specific audiences",6:"Critically reflect upon the dissertation process, critically evaluating the achievements and outcomes"};
+const S=[
+{g:"Getting started",id:"proposal",no:"",n:"Proposal and ethical approval",d:"Choosing a feasible topic and getting ethical approval before anything else.",lo:[2],due:"16 October 2026, amendments by 30 October 2026",
+brief:["As you are going to be spending a lot of time on your dissertation then it is important to ensure you choose a topic that is of personal or professional interest to you. It needs to be something that can excite you and motivate you to continue, however it must also be something feasible and manageable within the scope. Other constraints include cost, ethical approach, access to industry, legal constraints, and many others.","The dissertation must include a development or implementation which will produce an artefact.","Self management techniques are very important to dissertation success and to this end you must produce an initial plan for the completion of your dissertation project with your allocated supervisor. Aims and objectives for your dissertation should be defined and implemented. Milestones and a work breakdown structure, breaking down your dissertation project into manageable tasks, should be created and discussed with your supervisor throughout the academic year."],
+inc:[["Do no harm","There should be no potential of physical, emotional or other harm coming to yourself or others involved within your project, including an assessment of potential risk."],["Consent","If your project involves any other human participants, you must obtain their consent (or parental consent if under 18) and they must be advised of their right to withdraw at any time."],["Anonymity and confidentiality","Anonymity and confidentiality of data, through secure storage and transfer, should be assured in your ethical approval submission."],["An artefact","Your proposal must include a development or implementation that produces an artefact."],["A plan","Aims and objectives, milestones and a work breakdown structure agreed with your supervisor."]],
+ex:[["Narrowing a topic","<p>Broad subject, cyber security. Topic, phishing and social engineering. Angle, machine learning detection. Gap, barely tested on SMS phishing on Android. Question, can a lightweight on device model flag SMS phishing in real time?</p>"],["Good and weak scope","<div class='pair'><div class='weak'><i>Weak scope</i>Overly broad, unrealistic or vague, ethics ignored.</div><div class='strong'><i>Good scope</i>A focused problem, feasible and ethical, clear objectives, achievable within the time and resources.</div></div>"]],
+pit:["A topic chosen for interest alone, with no thought for feasibility","No artefact in the plan","Contacting participants before ethical approval","Objectives written as tasks rather than measurable steps"],
+ask:["Can you explain your research question in one sentence?","What equipment or access do you need, and can the School provide it?","Have you assessed the risk to yourself and to participants?"],
+links:[["Ethical considerations in research (Scribbr)","https://www.scribbr.com/methodology/research-ethics/"]]},
+{g:"Opening sections",id:"acknowledgements",no:"",n:"Acknowledgements",d:"A short, first person thank you. Not marked.",
+tg:"This section is written in the first person and should be a little bit of a letter of thanks to the folks who have helped you throughout the writing of the dissertation. Feel free to write up to a full page here, but it is more than okay to write something very brief.",
+inc:[["Your supervisor","Their guidance and feedback through the project"],["Participants","Anyone who took part in your study or tested your artefact, without naming them if they were promised anonymity"],["Others","Tutors, employers, colleagues, family or friends, as you wish"]],
+ex:[["A brief version","<p>I would like to thank my supervisor for their guidance and patience throughout this project, and the students who gave up their time to take part in the study.</p>"],["A fuller version","<p>This dissertation would not have been possible without the support of a number of people. Firstly, thank you to my supervisor, whose feedback on each draft helped me sharpen both my thinking and my writing. Thank you also to everyone who took part in the study, and to my family for their patience over the past year.</p>"]],
+pit:["Writing it in the third person","Going beyond a page","Naming participants who were promised anonymity"],
+ask:["Have you kept participants anonymous?"],
+links:[["Acknowledgements tips and examples (Scribbr)","https://www.scribbr.com/dissertation/acknowledgements/"]]},
+{g:"Opening sections",id:"abstract",no:"",n:"Abstract",d:"A spoiler filled summary of the whole study in 100 to 200 words.",
+tg:"The final section of your dissertation you complete, this should be a spoiler filled blast through the major components of the work, keeping in mind the purpose, method, findings and outcomes of the whole study in 100 to 200 words.",
+inc:[["Purpose","The problem and what the study set out to do"],["Method","How you did it: your data collection, analysis and artefact"],["Findings","What you actually found"],["Outcomes","What the findings mean and what you recommend"]],
+ex:[["Example abstract","<p>AI assisted programming tools are now widely used by students, yet little is known about their effect on learning as opposed to speed. This study investigated the impact of these tools on student learning and coding performance. A mixed methods approach combined a questionnaire with a benchmarking artefact, completed by twenty four Level 5 computing students with and without AI assistance. The findings indicate that ... However, ... This suggests that ..., and the study recommends that ...</p>"]],
+pit:["Writing it first and never updating it","Going over 200 words","Hiding the findings instead of giving the spoilers","Citations or new information"],
+ask:["Does it state what you actually found?","Does it match your final conclusion?"],
+links:[["How to write an abstract (Newcastle University)","https://research.ncl.ac.uk/nesltresearch/researchresources/HowtoWriteanAbstract.pdf"],["How to write an abstract (Scribbr)","https://www.scribbr.com/dissertation/abstract/"]]},
+{g:"Opening sections",id:"glossary",no:"",n:"Glossary of key terms",d:"Specialist terms a reader new to your subject would need explained.",
+tg:"Make sure this is in alphabetical order and includes those terms which you may find very natural, however an inexperienced reader (of your subject area) may struggle to understand in context. Please note: this section need not include referencing to ensure clarity, as likely this will be the case when the terms are used within the main body of the work.",
+inc:[["Format","Key term, then a description of the key term, with the term in bold"],["Order","Strictly alphabetical"],["Which terms","Technical terms, acronyms and tools a reader outside your pathway might not know"]],
+ex:[["Examples","<p><strong>Algorithm</strong>: A step by step procedure or formula for solving a problem or performing a task, often used in computing to process data or automate decisions.</p><p><strong>API (Application Programming Interface)</strong>: A set of rules and tools that allows different software applications to communicate with each other.</p><p><strong>Benchmark</strong>: A standard test used to measure and compare the performance of software or hardware.</p>"]],
+pit:["Not in alphabetical order","Only listing terms you found hard, rather than terms a new reader would","Copying definitions word for word"],
+ask:["Would a reader from outside computing understand every term in your dissertation?"],
+links:[["Glossary of a dissertation (Scribbr)","https://www.scribbr.com/dissertation/glossary-of-a-dissertation/"]]},
+{g:"Opening sections",id:"introduction",no:"",n:"Introduction",d:"A short, holistic introduction and background to your research.",
+tg:"This should be a short, holistic introduction to the dissertation. This could include a short summary of the background of your research area or topic.",
+inc:[["Background","A short summary of your research area, with key sources"],["Why it matters","The issue your study addresses and its relevance"],["Where it is going","A brief outline of the chapters that follow"]],
+ex:[["Example opening","<p>In recent years, AI assisted programming tools have become part of how many students learn to code. Despite their growing use, there remains limited research on how these tools affect learning, as opposed to how quickly code is produced. This dissertation investigates that question through a benchmarking artefact and a questionnaire.</p>"],["Example structure paragraph","<p>Chapter 1 reviews the literature on AI tools in programming education. Chapter 2 sets out the methodology, before Chapters 3 to 5 describe the experiment, the artefact and the pilot study. Chapters 6 and 7 present and discuss the results, and Chapters 8 to 10 conclude, recommend and reflect.</p>"]],
+pit:["A long history lesson","Repeating the problem statement, which belongs in the methodology","Making it longer than it needs to be"],
+ask:["Is it short and holistic, rather than a chapter in its own right?"],
+tip:"Write a rough version early, then rewrite it at the end so it matches what you actually did.",
+links:[["How to write a dissertation introduction (Scribbr)","https://www.scribbr.com/dissertation/introduction-structure/"]]},
+{g:"Chapters 1 to 10",id:"literature-review",no:"1.0",n:"Literature review",d:"Extensive secondary research, critiqued and organised into themes.",lo:[1],due:"Initial draft to your supervisor by 14 November 2026",
+brief:["Part of the dissertation process is to ensure that extensive secondary research has taken place into areas related to your topic. This is to provide an overview of current knowledge, allowing you to identify relevant theories and methods within existing research, which in turn ensures that the topic you have chosen is able to engage with the wider academic community.","There should be a range of journal articles, industry figures, books and other reliable sources researched, analysed, cross referenced and critiqued as you develop themes and areas of interest through the report. Often within a literature review, there are around two major subchapters and an effective summary, however this depends largely on your topic and can vary as necessary; discuss this closely with your supervisor to assess what is the most suitable for you."],
+inc:[["Reliability and validity of sources","The literature review should consider the reliability and validity of sources selected with a critical and analytical approach taken."],["Themes","Around two major subchapters, each a theme or area of focus"],["Summary","A summary of key terms that briefly considers the key themes and threads from the literature review and provides a basis for defining the Problem Domain."],["Range of sources","The module spec asks you to aim for 20 separate sources, mainly journal articles and textbooks"]],
+struct:[[0,"1.0 Literature Review","Introduce the importance of the literature review in context to the research."],[1,"1.1 Subsection 1","First major theme or area of focus."],[1,"1.2 Subsection 2","Second major theme or area of focus."],[1,"1.3 Summary of key findings","Summarise key themes and summarise key points."]],
+ex:[["Example themes","<p>1.1 AI assisted programming tools in education. 1.2 Measuring coding performance and learning. 1.3 Summary of key findings, leading to the gap: no study has measured learning as well as speed.</p>"],["Summary versus review","<div class='pair'><div class='weak'><i>A summary says</i>Smith (2021) found that students using AI assistants finished coding tasks faster.</div><div class='strong'><i>A review says</i>The speed gains Smith (2021) reports are echoed by Ahmed (2022), but both studies measured completion time rather than code quality, so whether faster also means better is still open.</div></div>"]],
+pit:["One paper after another with no argument linking them","Websites and blogs in place of journal articles and books","No judgement on the reliability of a source","A summary that does not lead into the problem domain"],
+ask:["Have you cross referenced sources that agree and disagree?","Have you included classic as well as contemporary literature?","Does your summary set up the problem domain?"],
+tip:"This chapter and the discussion are where we expect you to show the most criticality.",
+links:[["Google Scholar","https://scholar.google.com"],["Academic Phrasebank","https://www.phrasebank.manchester.ac.uk"],["Zotero reference manager","https://www.zotero.org"],["Literature reviews (UNC Writing Center)","https://writingcenter.unc.edu/tips-and-tools/literature-reviews/"],["How to write a literature review (Scribbr)","https://www.scribbr.com/dissertation/literature-review/"]]},
+{g:"Chapters 1 to 10",id:"methodology",no:"2.0",n:"Methodology",d:"Problem domain, research strategy, data collection and analysis, and the artefact.",lo:[2,3],due:"Initial draft to your supervisor by 11 December 2026",
+brief:["The first section of your methodology should take the form of a Problem Domain; this defines the area for which you are building a test or solution and why this is a worthwhile thing to do (the literature review preceding this should provide an evidence backed basis to support you here). This may include research questions or hypotheses but the key thing it does is define the scope and need for your development process and created artefact. This section should not take up more than a page of the work in most cases.","Following this your methodology will be based within the scope of the domain and provide reasoning and justification behind both the experiment you are to undertake and a definition of the artefact you are to produce. The sections should focus on considering the options available and rationalising the data collection and analysis techniques to be considered throughout the work, alongside any constraints on such a project.","There should be a structured approach that considers reliability and validity with referenced justifications where necessary."],
+inc:[["A development lifecycle","Whatever development methodology you use, there should be sufficient plans and evidence aligned to a traditional Software Development Lifecycle (Analysis, Design, Implementation, Testing). This may have variants or multiple iterations."],["Diagrams","Your methodology may require diagrams and flowcharts to show the overall design of the study; include them with sufficient justification."],["Range of analysis methods","Discuss a range of different analytical methods based on the experiment, specifically identifying how you will present the data for analysis."],["Supervisor contact","Communicate with your supervisor throughout, reflecting on actions taken, problems solved and how tools have been deployed."]],
+struct:[[0,"2.0 Methodology","A brief introduction to the methodology. The structure is open to interpretation; if it would serve you better to mix things up, feel free to do so."],[1,"2.1 Problem Domain","Briefly introduce the problem domain and its relevance. Around a single page; more may suggest your study is unfocused or overreaching."],[2,"2.1.1 Problem Statement","About three paragraphs: the big issues of the problem, the current research in the area, and what your study will attempt to address."],[2,"2.1.2 Research Question","A single question, indented with a tab, which your study will attempt to answer."],[2,"2.1.3 Aims & Objectives","The aim is a statement of intent from your research question. Objectives are individual stages of the project, around 6 to 10."],[1,"2.2 Research Strategy","The nature of your study and how it will meet the question, aims and objectives."],[1,"2.3 Choice of Data Collection Method","The options available, such as benchmarking or a questionnaire, which you chose and why."],[1,"2.4 Choice of Data Analysis Method","Several options for analysing the qualitative and quantitative data, and the trend analysis you will likely complete."],[1,"2.5 Artefact Definition","The options for an artefact, which you chose and why, and its features."]],
+inc2t:"Considerations for higher grades",inc2l:"Throughout the methodology you should consider the following elements intrinsic to quality research, and as such higher grades. You may wish for them to become headings or be involved implicitly in what you write.",
+inc2:[["Validity & Reliability","Consider the varying ways of how you will ensure that the study will maintain its validity and reliability."],["Sampling","What sampling strategy will you be using? If you are doing a benchmark only, you might use a similarly named section to set out the software you will be using."],["Triangulation","How will you validate your results, either within each other (qualitative against quantitative) or by using existing secondary research?"],["Constraints","What issues may prevent you from completing the study you have chosen, and how can they be avoided or mitigated?"],["Ethical Considerations & Issues","The myriad ethical issues that could affect your project and how you would look to mitigate them."]],
+ex:[["Example research question","<p style='padding-left:2em'>To what extent do AI assisted programming tools affect the learning and coding performance of Level 5 computing students?</p>"],["Example aim and objectives","<p><strong>Aim:</strong> To investigate the impact of AI assisted programming tools on student learning and coding performance.</p><ol style='margin:0;padding-left:20px'><li>Research existing literature on AI assisted programming in education.</li><li>Identify suitable measures of coding performance and learning.</li><li>Design and develop a benchmarking artefact.</li><li>Design a questionnaire on perceived learning.</li><li>Pilot the artefact and questionnaire, and revise them.</li><li>Collect data from student participants.</li><li>Analyse the quantitative and qualitative results.</li><li>Evaluate the impact of AI tools against the aim.</li></ol>"],["Justifying a choice","<div class='pair'><div class='weak'><i>Weak</i>A questionnaire was used to collect data.</div><div class='strong'><i>Stronger</i>A questionnaire was chosen because it gathered perceptions from the whole cohort in a short time. Interviews were considered but rejected, as the sample would have been too small to compare groups (Burns, 2000).</div></div>"]],
+pit:["A problem domain longer than a page","More than one research question without discussing it with your supervisor","Describing a method without considering the options","No referenced justification","Leaving out sampling, triangulation, constraints or ethics"],
+ask:["Does the literature review give an evidence backed basis for your problem domain?","Could a classmate repeat your study from this chapter?","Have you shown each stage of the lifecycle?"],
+links:[["Research methods (Scribbr)","https://www.scribbr.com/category/methodology/"],["How to write a methodology (Scribbr)","https://www.scribbr.com/dissertation/methodology/"],["Reliability versus validity","https://www.scribbr.com/methodology/reliability-vs-validity/"],["Sampling methods","https://www.scribbr.com/methodology/sampling-methods/"],["Triangulation","https://www.scribbr.com/methodology/triangulation/"],["Ethical considerations","https://www.scribbr.com/methodology/research-ethics/"]]},
+{g:"Chapters 1 to 10",id:"experiment",no:"3.0",n:"Experimental design and development",d:"Developing and refining your data collection method.",lo:[3],due:"Chapters 3 to 5 to your supervisor by 29 January 2027",
+brief:["In the methodology you make decisions about what practical elements need to be developed; in this chapter you begin to provide the fruits of the method in developing your data collection method. This section should detail the process by which you have developed the experimentation method for your defined artefact.","This section will likely not need to focus on the optionality involved in choosing a suitable solution, but instead on the process of refining the solution to effectively provide the results you are seeking. The section should also include the physical or digital requirements of the experiment itself; this may include issues such as room setup, digital locations and resource development in order to ensure the experiment is run effectively."],
+inc:[["Refinement, not options","How you refined the method to give the results you need, not which method to choose"],["Requirements","Room setup, digital locations and resources needed to run the experiment"],["Procedure","A detailed step by step process of the experiment"]],
+struct:[[0,"3.0 Experimental Design & Development","This chapter may be EITHER chapter 3 or 4. Briefly introduce the design and implementation of the chosen data collection method; the ideation happened earlier and should not be repeated."],[1,"3.1 Design of Experimentation Method","A substantial report of the process, perhaps with a step by step process in the appendices. Consider specifically the benchmarks, questionnaire or framework."],[1,"3.2 Development of Experimentation Method","The development of the designed elements. May be combined with 3.1 if more word efficient."],[1,"3.3 Procedure","A detailed step by step process of the experiment, likely as a bulleted list."]],
+ex:[["Example","<p>The questionnaire was built in Microsoft Forms in three parts: prior programming experience, use of AI tools, and perceived learning. Likert scale questions allowed comparison, with two open questions for richer detail. The benchmark ran in a lab of 20 identical machines with network access to the AI tool disabled for the control task. The full question set is in Appendix B.</p>"],["Example procedure","<ul style='margin:0;padding-left:20px'><li>Participant reads the information sheet and signs consent</li><li>Participant completes exercise one without AI assistance</li><li>Participant completes exercise two with AI assistance</li><li>Participant completes the questionnaire</li><li>Data is exported and stored on the secure drive</li></ul>"]],
+pit:["Rewriting the methodology and its options","No detail on room setup or resources","A procedure too vague to repeat"],
+ask:["Could someone run your experiment from your procedure alone?"],
+note:"For some dissertations this chapter may be brief, which is appropriate. You may also decide the artefact comes before the experiment; it is your research, so talk to your supervisor.",
+links:[["Questionnaire design (Scribbr)","https://www.scribbr.com/methodology/questionnaire/"]]},
+{g:"Chapters 1 to 10",id:"artefact",no:"4.0",n:"Artefact design and implementation",d:"How you designed and developed the artefact, step by step.",lo:[3],due:"Chapters 3 to 5 to your supervisor by 29 January 2027",
+brief:["This section also follows on from the methodology and looks to explore the processes involved in the development of the artefact. As such in this section you should look to go into detail as to how you have designed and developed your artefact, likely in a step by step manner.","This section should not consider too heavily the different methods that could have been utilised but focus entirely on the chosen methods from the methodology."],
+inc:[["Design","How you designed the artefact, with sketches or preliminary work in the appendices"],["Development","How you developed it, with screenshots of prototypes and the final product in the appendices"],["Milestones","The major milestones of the work, not the minutiae"],["Evidence of functionality and testing","Required by learning outcome 3"]],
+struct:[[0,"4.0 Artefact Design & Implementation","This chapter may be EITHER chapter 3 or 4. If you wish to reconsider the structure, discuss it with your supervisor."],[1,"4.1 Artefact Design","A fairly substantial report of the design process, likely with sketches or preliminary work in the appendices. Major milestones, not the minutiae."],[1,"4.2 Artefact Development","A substantial report of the development process, likely with screenshots or pictures of prototyping and the final product in the appendices."]],
+ex:[["Example","<p>The requirement to record task completion time automatically led to the decision to build the benchmark as a web application. Wireframes are in Appendix C. An early prototype (Appendix D) showed that the timer started before the instructions had loaded, so the second iteration moved timing to the first keystroke.</p>"],["Milestone, not diary","<div class='pair'><div class='weak'><i>Diary</i>On Monday I set up the project. On Tuesday I added the login page.</div><div class='strong'><i>Milestone</i>The first working prototype was reached once timing and answer capture were linked, which allowed the pilot to begin.</div></div>"]],
+pit:["Pages of code in the main body","Revisiting the options rather than the chosen method","Screenshots with no reference in the text"],
+ask:["Can the reader follow how the artefact went from design to working product?","Is every appendix referred to in the text?"]},
+{g:"Chapters 1 to 10",id:"pilot",no:"5.0",n:"Pilot study",d:"A small scale test of your artefact and experiment, with any amendments.",lo:[3],due:"Chapters 3 to 5 to your supervisor by 29 January 2027",
+brief:["This chapter focuses on a pilot test of your artefact and experiment; you should look to run your experiment and implement your artefact on a small test group (or smaller scale than initially planned) in order to identify any issues, biases or oddities in the final study, to prevent complications in results gathering.","Should any issues arise, this section should also come alongside an amendments section (if required) which rationalises any updates you have made to either the artefact or the experiment itself, considering any final changes or amendments required before moving into the final experiment proper."],
+inc:[["The pilot","Who you tested on and how, mimicking as far as possible the final procedure"],["Findings","A results analysis of the pilot"],["Revisions","Any tweaks needed before the final experiment, and why"]],
+struct:[[0,"5.0 Pilot Study","An explanation of the preliminary study, who you tested it on, mimicking the final procedure."],[1,"5.1 Pilot Study Findings & Revisions","A results analysis of the pilot and any further tweaks before the final experiment. Repeat the pilot if it found significant issues."]],
+ex:[["Example","<p>A pilot study was run with three students from another pathway, following the full procedure. Two found question 7 ambiguous, and exercise two took twice the expected time. Question 7 was reworded and exercise two shortened before the main study.</p>"]],
+pit:["A pilot that does not follow the real procedure","Including pilot data in the main results"],
+ask:["What did the pilot change about your main study?"],
+note:"If your pilot study runs without issue, you are unlikely to need an amendments section."},
+{g:"Chapters 1 to 10",id:"results",no:"6.0",n:"Results",d:"The main findings, concise, objective and in a logical order.",lo:[4],due:"Results and discussion to your supervisor by 26 February 2027",
+brief:["The purpose of this section is to write the main findings from the designed or curated data collection method implemented. The work within should be concise, objective and written in a logical order (usually in line with research questions or hypotheses).","This section should not focus on subjective interpretations of the findings, or necessarily what they mean in the wider context (which is found in the following section). This section is where you would likely include much of the tables and graphs for the work, which can then be referred to in future sections."],
+inc:[["Validity first","Consider the validity of the results at the very start, to ensure clarity"],["Most significant first","Focus on the key and most significant findings at the start for academic flow"],["Labelled visuals","All graphs and tables properly labelled so they can be attributed to their discussion"],["Analysis techniques","The module covers mean, median, mode, standard deviation, correlation and codifying qualitative data"]],
+struct:[[0,"6.0 Results","An introduction to the results and the major factors in the experiment, whether you followed the procedure, and the validity of findings."],[1,"6.1 Key Findings","From the most useful for the aims and objectives to the least. Leave out results that do not help answer your research question."]],
+ex:[["Example","<p>Twenty four of the planned thirty participants completed the full procedure; six withdrew due to timetable clashes, which reduces the generalisability of the findings. Table 6.1 shows mean completion times with and without AI assistance (M = 18.2 and 11.6 minutes respectively). Figure 6.2 shows questionnaire responses on perceived learning, grouped by prior experience.</p>"]],
+pit:["Interpreting results here instead of in the discussion","Unlabelled charts","Including every result rather than the useful ones"],
+ask:["Does each finding link to an objective or the research question?"],
+links:[["Reporting research results (Scribbr)","https://www.scribbr.com/dissertation/results/"]]},
+{g:"Chapters 1 to 10",id:"discussion",no:"7.0",n:"Discussion",d:"Full analysis and interpretation, linked back to the literature.",lo:[4],due:"Results and discussion to your supervisor by 26 February 2027",
+brief:["In this section you will complete a full report on the findings of your work through undertaking complete analysis and interpretation of the results gathered through the experiment. You will additionally look to consider the relationships, groupings, comparisons, and anomalies that can be found within the data, all in line with what you have predicted in the methodology.","Furthermore, look to analyse or interpret them in relation to the initial aim and objectives, initial expectations, the problem domain, and effectively link them back to your secondary findings. All of the results should be seen in the previous chapter; you should not introduce new results here."],
+inc:[["Relationships and comparisons","Themes, groupings, comparisons and anomalies in the data"],["Link to the methodology","Against what you predicted"],["Link to the literature","Agreement and disagreement with your secondary research"],["Aim and objectives","How the findings relate to each"]],
+struct:[[0,"7.0 Discussion","Likely the most substantial of the final chapters. Work from most to least significant and avoid the insignificant. This chapter and the literature review are where we expect the most criticality."]],
+ex:[["Example","<p>These findings support Smith (2021), who reported reduced completion times with AI assistance. In contrast to Ahmed (2022), however, no improvement in code quality was found, which suggests that faster does not necessarily mean better. The anomaly in Figure 6.3, where experienced students used the tool least, was not predicted in the methodology and is explored further in Chapter 9.</p>"]],
+pit:["Repeating the results","Introducing new results","No link back to the literature review","Overstating what a small sample proves"],
+ask:["Have you answered so what for each finding?","Have you shown criticality, not just description?"],
+links:[["How to write a discussion (Scribbr)","https://www.scribbr.com/dissertation/discussion/"]]},
+{g:"Chapters 1 to 10",id:"conclusion",no:"8.0",n:"Conclusion",d:"Did the study meet its aims and answer the question?",lo:[4],due:"Full formative draft to Canvas by 19 March 2027",
+brief:["Your conclusions should be concise and consider whether your project has produced any conclusive results or if there have been conflicting or surprising findings. In short, this section should inform the reader of the quality of the findings and whether or not the work answered the main question (or proved or disproved a hypothesis)."],
+tg:"Consider briefly whether your study met its aims and objectives through answering the research questions (or proving or disproving hypotheses). This section also gives a perfect opportunity for setting up the recommendations, so be critical and work towards improvements and further study.",
+inc:[["The answer","Whether the work answered the research question"],["Quality of findings","Conclusive, conflicting or surprising"],["Aims and objectives","Whether each was met"],["Set up","A lead into your recommendations"]],
+ex:[["Example","<p>This study set out to investigate the impact of AI assisted programming tools on student learning and coding performance. The results were conclusive for speed but conflicting for learning, where self reported gains were not reflected in code quality. The research question was therefore answered in part, which points to the need for a direct measure of learning.</p>"]],
+pit:["New data or sources","Simply repeating the abstract","Going on too long"],
+ask:["Would a reader know the answer to your question from this chapter alone?"],
+links:[["How to write a conclusion (Scribbr)","https://www.scribbr.com/dissertation/write-conclusion/"]]},
+{g:"Chapters 1 to 10",id:"recommendations",no:"9.0",n:"Recommendations",d:"Improvements to the study and directions for future research.",lo:[6],due:"Full formative draft to Canvas by 19 March 2027",
+brief:["The recommendations should include any potential changes to the methodology for any project based on your work, any topics or elements that should be explored in more depth, and any improvements to the artefact created that could support the project requirements which were identified. Other elements that would be of use to others studying your topic can also be discussed here."],
+tg:"Consider two elements here: firstly, how you could have improved the experiment if you were to do it again. Secondly, what interesting findings did you discover which could perhaps themselves lead to more research topics in the future?",
+inc:[["Methodology changes","What you would change in the method"],["Further depth","Topics or elements worth exploring further"],["Artefact improvements","Changes that would better meet the requirements"],["Advice to others","Anything useful to others studying your topic"]],
+ex:[["Example","<p>If this study were repeated, learning would be measured with a short knowledge test as well as self report, and the sample widened to more than one cohort. The finding that experienced students used AI tools least could itself be the focus of future research. The benchmarking artefact would benefit from automatic code quality scoring.</p>"]],
+pit:["Generic recommendations that could apply to any project","Not linking back to your findings"],
+ask:["Does each recommendation come from something you found?"],
+links:[["How to write recommendations (Scribbr)","https://www.scribbr.com/dissertation/recommendations-in-research/"]]},
+{g:"Chapters 1 to 10",id:"critical-reflections",no:"10.0",n:"Critical reflections",d:"A first person reflection on the whole dissertation process.",lo:[6],due:"Full formative draft to Canvas by 19 March 2027",
+brief:["The critical reflections should be the final chapter of the work and are the only major element (unless completing an autoethnography) of the study which can be written in the first person, as they are a reflection on YOUR experience.","They should consider personal, professional, and academic gains as well as recognition of challenges and highlight personal and professional growth."],
+tg:"This section is a first person reflection of the entire dissertation process, considering what you did well, what you could have improved and how you may have gone about each section differently.",
+inc:[["Gains","Personal, professional and academic"],["Challenges","What went wrong and how you responded"],["Growth","How you have developed personally and professionally"],["Each section","How you would approach each chapter differently"]],
+ex:[["Description versus reflection","<div class='pair'><div class='weak'><i>Description says</i>The database kept timing out, so I moved from SQLite to PostgreSQL and the problem went away.</div><div class='strong'><i>Reflection says</i>Choosing SQLite because I already knew it cost me three weeks, and the real error was picking the tool before I had worked out the load. I now scope the requirement before the technology.</div></div>"],["A useful shape","<p>I chose X over Y because Z, and the consequence was W.</p>"]],
+pit:["A diary of events","Only positives, with nothing learned","Writing in the third person"],
+ask:["What is the one decision you would take back?","What did you only understand afterwards?"],
+tip:"Description tells, reflection learns. Use the logbook or reflective blog you have kept through the year.",
+links:[["Reflection Toolkit (University of Edinburgh)","https://reflection.ed.ac.uk/"]]},
+{g:"After Chapter 10, and handing in",id:"references-appendices",no:"",n:"Reference list and appendices",d:"Every source credited, and supporting material in labelled appendices.",
+brief:["The module specification asks you to aim for 20 separate sources of reference literature. Some websites may be included in addition, but main references should be from published material in the form of journal articles or textbooks."],
+inc:[["Harvard referencing","Following Cite Them Right, a core text for the module"],["Matching citations","Every in text citation appears in the reference list, and the other way round"],["Appendices","Appendix A, B, C and so on, each with a description and referred to in the text"],["What goes in them","Design sketches, screenshots, the step by step procedure, the full questionnaire, consent forms and ethical approval"]],
+struct:[[0,"Reference List",""],[0,"Appendices",""],[1,"Appendix A [Description of Appendix]",""],[1,"Appendix B [Description of Appendix]",""]],
+ex:[["Example references","<p>Blaxter, L. (2010) <i>How to research</i>. 4th edn. Milton Keynes: Open University Press.</p><p>McMillan, K. and Weyers, J. (2011) <i>How to write dissertations and project reports</i>. 2nd edn. New Jersey: Prentice Hall.</p>"]],
+pit:["Mostly websites","Mixed referencing styles","Essential evidence only in an appendix"],
+ask:["Do you have at least 20 published sources?"],
+links:[["Google Scholar","https://scholar.google.com"],["Zotero reference manager","https://www.zotero.org"]]},
+{g:"After Chapter 10, and handing in",id:"poster",no:"",n:"Poster presentation",d:"Communicating your work at the end of year event.",lo:[5],due:"Digital submission by 26 April 2027",
+brief:["The presentation will likely be delivered in an environment with your lecturers and potentially some external visitors including alumni, industry partners and external examiners. It will include a summary of key stages of your dissertation project and highlights that should be communicated, as well as, if required, a demonstration of your artefact. You should be able to answer any questions and provide extra details and reflections as necessary.","The digital submission of the presentation itself should be submitted by 26 April 2027. The presentation session will take place following the final submission."],
+inc:[["Key stages","A summary of the problem, method, artefact, results and conclusions"],["Highlights","The most important findings, with a focus on criticality"],["Demonstration","Of your artefact, if required"],["Questions","Be ready to explain, justify and reflect"]],
+ex:[["Three audiences, one project","<p><strong>Technical:</strong> Indexing the transactions table on customer id cut mean query time from 2.3 seconds to 180 milliseconds, at the cost of slower bulk imports.</p><p><strong>Informed sponsor:</strong> Searches that took over two seconds now return instantly; overnight imports run slightly slower.</p><p><strong>Non technical:</strong> Looking up a customer used to make you wait. Now it does not.</p>"]],
+pit:["Too much text on the poster","No results on the poster","Not rehearsing answers to why and how do you know"],
+ask:["Can you explain your finding without a single tool name?"]},
+{g:"After Chapter 10, and handing in",id:"before-you-submit",no:"",n:"Before you submit",d:"Deliverables, formatting checks and the hand in.",due:"26 April 2027, 10:00am, Canvas upload",
+brief:["It is the responsibility of each student to ensure that their work is submitted in the correct format, that the appropriate files have been uploaded, and that all materials intended for assessment are included. Upon completing the online submission, students are advised to download the submitted file to verify that it has been received as intended."],
+inc:[["Proposal and ethical approval","Submitted via Microsoft Forms"],["The dissertation","A single Word document in report format using the Dissertation House Style"],["The artefact","A zipped project folder or a link to the artefact development"],["The poster presentation","Submitted digitally"]],
+inc2t:"House style checks",inc2l:"Use the Dissertation House Style template and check:",
+inc2:[["Cover page","Title, name, supervisor, date, programme name and 26/27"],["Header","Student name [Student Number], Dissertation Title, Programme Name, 26/27"],["Footer","Your name and the page number"],["Contents","Updated so the headings and page numbers match"],["Guidance text","All red template guidance text deleted"],["References and appendices","Complete, and appendices labelled"]],
+pit:["Leaving the red guidance text in","An out of date contents page","Forgetting the artefact or poster submission"],
+ask:["Have you acted on your formative feedback?","Have you downloaded your submission to check it opens?"],
+note:"Late submissions may incur a penalty as defined in the assessment regulations of the awarding body. Feedback is returned w/c 24 May 2027."}];
+const D=[["16 October 2026","Dissertation proposal and ethical approval submissions"],["30 October 2026","Amendments and updates to meet ethical approval completed"],["14 November 2026","Initial literature review drafted and submitted to your supervisor"],["11 December 2026","Initial methodology drafted and submitted to your supervisor"],["29 January 2027","Chapters 3, 4 and 5 drafted and sent to your supervisor"],["26 February 2027","Results and discussion drafted and submitted to your supervisor"],["19 March 2027","Full formative submission to Canvas, a first draft of the whole dissertation"],["26 April 2027","Final summative submission of the entire dissertation, 10:00am, Canvas"],["26 April 2027","Digital submission of the poster presentation"],["w/c 24 May 2027","Feedback returned"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const list=a=>`<ul class="list">${a.map(([h,d])=>`<li><strong>${esc(h)}</strong><span>${esc(d)}</span></li>`).join("")}</ul>`;
+const plain=a=>`<ul class="plain">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+const btns=a=>`<div class="acts">${a.map(([t,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>`;
+const tplBtns=`<div class="acts"><a class="btn" href="Dissertation-House-Style-26-27.docx" download>Download Word template<span class="sz">516 KB</span></a><a class="btn ghost" href="Dissertation-House-Style-26-27.pdf" target="_blank" rel="noopener">View as PDF<span class="sz">238 KB</span></a></div>`;
+const head=document.getElementById("head"),main=document.getElementById("main");
+const label=s=>(s.no?s.no+" ":"")+s.n;
+function home(){
+ document.title="Dissertation Guide";
+ head.innerHTML=`<div class="kick">Dissertation · Level 6 · 26/27</div><h1>Dissertation guide</h1>`;
+ let g="";
+ main.innerHTML=`<nav class="quick" aria-label="Quick links">
+ <a href="#template"><b>House style template</b><span>View it, or download it for Word</span></a>
+ <a href="#contents-list"><b>Chapter guides</b><span>What to include in every chapter</span></a>
+ <a href="#key-dates"><b>Key dates</b><span>Drafts, formative and final submission</span></a></nav>
+ <section id="contents-list" aria-labelledby="h-c"><h2 id="h-c">Contents</h2><p class="lead">Your dissertation follows the house style order below. Open a chapter for what to include, examples and useful links.</p>
+ <ol class="toc">${S.map(s=>{const h=s.g!==g?`<li class="grp">${esc(s.g)}</li>`:"";g=s.g;return h+`<li><a href="#${s.id}"><span class="no">${esc(s.no||"·")}</span><span><strong>${esc(s.n)}</strong><small>${esc(s.d)}</small></span><span class="go" aria-hidden="true">Open</span></a></li>`}).join("")}</ol></section>
+ <section id="template" aria-labelledby="h-t"><h2 id="h-t">Dissertation house style</h2><p class="lead">Your dissertation must be a single Word document using the Dissertation House Style. The template already has the cover page, contents, headers, footers and every heading, with guidance in red to replace with your own writing.</p>${tplBtns}</section>
+ <section aria-labelledby="h-m"><h2 id="h-m">About the module</h2>
+ <div class="facts"><div><b>8,000</b><span>indicative word length</span></div><div><b>40</b><span>credits at Level 6</span></div><div><b>100%</b><span>one coursework, letter grade</span></div><div><b>20</b><span>sources to aim for</span></div></div>
+ <p>The dissertation is an in depth project with a focus on both secondary research and primary application. Every computing dissertation includes a suitably complex development or implementation, with documentary evidence of analysis, design, testing and data collection.</p>
+ <h3>Learning outcomes</h3><ul class="list">${Object.entries(LO).map(([k,v])=>`<li><strong>Learning outcome ${k}</strong><span>${esc(v)}</span></li>`).join("")}</ul></section>
+ <section id="key-dates" aria-labelledby="h-d"><h2 id="h-d">Key dates</h2><p class="lead">Drafts go to your supervisor by these dates so you receive feedback in time to act on it.</p><ul class="dates">${D.map(([d,t])=>`<li><time>${d}</time><span>${esc(t)}</span></li>`).join("")}</ul></section>
+ <section aria-labelledby="h-r"><h2 id="h-r">Support</h2><div class="two" style="margin-top:10px">
+ <div><h3 style="margin-top:0">Your tutors</h3><p style="margin:0">Lee Holroyd, lee.holroyd@blackpool.ac.uk<br>Keith Whitehead, keith.whitehead@blackpool.ac.uk<br>Room SB119, or contact through Teams.</p></div>
+ <div><h3 style="margin-top:0">Your supervisor</h3><p style="margin:0">Book regular meetings to discuss progress, seek advice on research and development, arrange equipment or resources, and talk through formative feedback. Your self management forms part of the assessment.</p></div></div></section>`;
+}
+function page(i){
+ const s=S[i],p=S[i-1],n=S[i+1];
+ document.title=s.n+" · Dissertation Guide";
+ head.innerHTML=`<a class="crumb" href="#">Back to contents</a><div class="kick">${esc(s.g)}</div><h1>${esc(label(s))}</h1>`;
+ const lo=s.lo?`<div>${s.lo.map(k=>`<span class="lo">Learning outcome ${k}</span>`).join("")}</div>`:"";
+ main.innerHTML=`${s.brief?`<section aria-labelledby="h-b"><h2 id="h-b">From the assessment brief</h2>${s.due?`<div class="note" style="margin:0 0 12px"><b>Deadline</b>${esc(s.due)}</div>`:""}${lo}<div class="brief">${s.brief.map(x=>`<p>${esc(x)}</p>`).join("")}</div>${s.tg?`<div class="tg"><b>From the house style template</b>${esc(s.tg)}</div>`:""}</section>`:`<section aria-labelledby="h-b"><h2 id="h-b">From the house style template</h2>${lo}<div class="tg">${esc(s.tg)}</div></section>`}
+ <section aria-labelledby="h-i"><h2 id="h-i">What to include</h2>${list(s.inc)}${s.tip?`<div class="note"><b>Tip</b>${esc(s.tip)}</div>`:""}</section>
+ ${s.struct?`<section aria-labelledby="h-s"><h2 id="h-s">Headings in the house style</h2><p class="lead">These are the headings in your template, with what the template says should go under each.</p><ol class="heads">${s.struct.map(([l,h,t])=>`<li class="${["","sub","sub2"][l]}">${esc(h)}${t?`<div style="font-weight:400;font-style:italic;text-transform:none;letter-spacing:0;color:var(--muted);font-size:.88rem;margin-top:3px">${esc(t)}</div>`:""}</li>`).join("")}</ol></section>`:""}
+ ${s.inc2?`<section aria-labelledby="h-i2"><h2 id="h-i2">${esc(s.inc2t)}</h2><p class="lead">${esc(s.inc2l)}</p>${list(s.inc2)}</section>`:""}
+ <section aria-labelledby="h-e"><h2 id="h-e">Examples</h2><p class="lead">Illustrations of the level and style expected. Write your own, in your own words.</p>${s.ex.map(([t,h])=>`<div class="ex"><b>${esc(t)}</b>${h}</div>`).join("")}${s.note?`<div class="note"><b>Note</b>${esc(s.note)}</div>`:""}</section>
+ ${s.lo?`<section aria-labelledby="h-g"><h2 id="h-g">What the grades look for</h2><div class="grade">${s.lo.map(k=>`<div><b>Excellent, learning outcome ${k}</b>${esc(G[k][0])}</div><div><b>Good, learning outcome ${k}</b>${esc(G[k][1])}</div>`).join("")}</div></section>`:""}
+ <section aria-labelledby="h-p"><h2 id="h-p">Common mistakes</h2>${plain(s.pit)}<h3>Ask yourself</h3>${plain(s.ask)}</section>
+ ${s.links?`<section aria-labelledby="h-l"><h2 id="h-l">Useful links</h2><p class="lead">These open in a new tab.</p>${btns(s.links)}</section>`:""}
+ <nav class="pager" aria-label="Chapters">${p?`<a href="#${p.id}"><span>Previous</span><b>${esc(label(p))}</b></a>`:`<a href="#"><span>Back to</span><b>Contents</b></a>`}${n?`<a class="nx" href="#${n.id}"><span>Next</span><b>${esc(label(n))}</b></a>`:`<a class="nx" href="#"><span>Back to</span><b>Contents</b></a>`}</nav>`;
+}
+function route(){
+ const h=location.hash.slice(1),i=S.findIndex(s=>s.id===h);
+ if(i>=0){page(i);window.scrollTo(0,0);return}
+ home();
+ if(h){const el=document.getElementById(h);if(el){el.scrollIntoView();return}}
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
