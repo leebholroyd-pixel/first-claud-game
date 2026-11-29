@@ -325,8 +325,12 @@ function route(){
  if(h){const el=document.getElementById(h);if(el){el.scrollIntoView();return}}
  window.scrollTo(0,0);
 }
-window.addEventListener("hashchange",route);
-route();
+let lastH=0,first=true;
+const fit=()=>{const h=Math.ceil(document.documentElement.scrollHeight);if(h!==lastH&&window.parent!==window){lastH=h;try{window.parent.postMessage(JSON.stringify({subject:"lti.frameResize",height:h}),"*")}catch(e){}}};
+try{new ResizeObserver(fit).observe(document.body)}catch(e){}
+window.addEventListener("load",fit);
+window.addEventListener("hashchange",()=>{route();fit();if(window.parent!==window){try{window.parent.postMessage(JSON.stringify({subject:"lti.scrollToTop"}),"*")}catch(e){}}});
+route();fit();
 }
 </script>
 </body>
